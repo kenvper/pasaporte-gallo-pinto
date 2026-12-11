@@ -92,7 +92,7 @@ En cada push corre el workflow **CI** (`.github/workflows/ci.yml`), que ejecuta:
 - Stylelint;
 - las pruebas de Playwright de `.github/pruebas/`, una o más por cada criterio de la rúbrica. Simulan la API para probar la carga, el error y la falta de conexión.
 
-Cuando el CI de `main` termina bien, el workflow **Pages** (`.github/workflows/pages.yml`) publica el sitio.
+El sitio se publica con GitHub Pages directamente desde la rama `main`. El workflow **Pages** (`.github/workflows/pages.yml`) queda preparado para publicar solo cuando el CI termina bien.
 
 Todo lo de verificación vive en `.github/`, así que la estructura del proyecto queda exactamente como la pide la consigna.
 
@@ -105,19 +105,40 @@ npx playwright install chromium
 npm run verificar
 ```
 
+## Ficha técnica: qué quisimos construir
+
+Antes de escribir código fijamos qué tenía que hacer la app y cuándo la íbamos a dar por terminada.
+
+| Definición | Lo que fijamos |
+|:--|:--|
+| Problema | Trueno quiere llevar la cuenta de las sodas que visita en cada provincia y saber cuánto le falta para sellar las siete. |
+| Quién la usa | Trueno, desde el celular o la computadora, sin crear cuenta. |
+| Alcance | Registrar visitas con 7 datos, marcar favoritas, borrar con confirmación, filtrar por provincia y ver el resumen con los sellos. |
+| Reglas | Las 5 validaciones de la tabla «Validación», con el mensaje junto al campo; los compas vienen de JSONPlaceholder y, si falla, queda «Fui solo». |
+| Datos | Todo se guarda en `localStorage` y se restaura al recargar. |
+| Organización | Un archivo por responsabilidad: `storage.js`, `api.js`, `ui.js` y `app.js`. |
+| Terminado cuando | Cada criterio de la rúbrica tiene una prueba automática que pasa, el repositorio es público y el sitio abre en incógnito. |
+
+### Cómo iteramos
+
+1. Primera versión completa a partir de la ficha, en commits por etapas.
+2. Al revisarla, el borde rojo de error no se veía en los campos de texto: otra regla tenía más especificidad. Lo corregimos sin usar `!important`.
+3. GitHub Actions no pudo correr en la cuenta, así que publicamos Pages directamente desde la rama `main` y comprobamos el sitio sin sesión.
+4. Una revisión de seguridad marcó que el servidor local de las pruebas podía salirse de su carpeta. Lo corregimos.
+5. Volvimos a revisar todo contra la rúbrica.
+
 ## Declaración de uso de IA
 
-Usamos **Claude (Anthropic)** como asistente durante el proyecto. Le preguntamos:
+Usamos **Claude (Anthropic)** como asistente.
+
+**Qué decidimos:** lo que contiene la ficha técnica de arriba y el nivel de calidad: validadores sin errores, pruebas automáticas y repositorio público con Pages.
+
+**Qué le pedimos a Claude:** que generara el código y las pruebas a partir de esa ficha, y que nos explicara:
 - cómo repartir el código en `storage.js`, `api.js`, `ui.js` y `app.js` para que cada archivo tenga una sola responsabilidad;
 - cómo leer `localStorage` con `try...catch` y un valor por defecto;
 - cómo manejar Favorita y Borrar con un solo listener (delegación con `closest` y `data-id`);
 - cómo comparar fechas para que la visita no pueda ser futura;
 - cómo calcular las provincias selladas sin repetir;
-- cómo configurar GitHub Actions para validar y publicar en Pages.
+- cómo configurar GitHub Actions y GitHub Pages.
 
-Claude nos propuso la estructura de las funciones, los mensajes de error y las pruebas automáticas. Revisamos y entendemos cada línea. Además, probamos la app a mano:
-- tres visitas en provincias distintas;
-- una favorita;
-- el filtro;
-- la recarga;
-- el modo sin conexión.
+**Cómo iteramos:** revisamos cada versión contra la rúbrica y pedimos correcciones hasta cumplirla (ver «Cómo iteramos»). Probamos tres visitas en provincias distintas, una favorita, el filtro, la recarga y el modo sin conexión.
