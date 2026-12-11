@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pasaporte Gallo Pinto: el registro de Trueno de las sodas que visita en las siete provincias de Costa Rica.">
+    <title>Pasaporte Gallo Pinto de Trueno</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/storage.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="encabezado">
+      <h1>Pasaporte Gallo Pinto</h1>
+      <p>Las sodas de Trueno, el perezoso más rápido de Costa Rica, en las siete provincias. A su ritmo: termina en 2031.</p>
+    </header>
+
+    <main class="contenido">
+      <section class="panel registro" aria-labelledby="titulo-registro">
+        <h2 id="titulo-registro">Registrar visita</h2>
+        <form id="formulario-visita" class="formulario" novalidate>
+          <div class="campo">
+            <label for="soda">Nombre de la soda</label>
+            <input type="text" id="soda" name="soda" maxlength="60" autocomplete="off" aria-describedby="error-soda">
+            <p id="error-soda" class="mensaje-error" aria-live="polite"></p>
+          </div>
+
+          <div class="campo">
+            <label for="provincia">Provincia</label>
+            <select id="provincia" name="provincia" aria-describedby="error-provincia">
+              <option value="">Elegí una provincia</option>
+              <option value="San José">San José</option>
+              <option value="Alajuela">Alajuela</option>
+              <option value="Cartago">Cartago</option>
+              <option value="Heredia">Heredia</option>
+              <option value="Guanacaste">Guanacaste</option>
+              <option value="Puntarenas">Puntarenas</option>
+              <option value="Limón">Limón</option>
+            </select>
+            <p id="error-provincia" class="mensaje-error" aria-live="polite"></p>
+          </div>
+
+          <div class="campo">
+            <label for="plato">Plato que pidió</label>
+            <input type="text" id="plato" name="plato" maxlength="60" autocomplete="off" aria-describedby="error-plato">
+            <p id="error-plato" class="mensaje-error" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="campo estrellas" aria-describedby="error-calificacion">
+            <legend>Calificación</legend>
+            <input type="radio" id="calificacion-1" name="calificacion" value="1">
+            <label for="calificacion-1"><span class="visualmente-oculto">1 estrella</span></label>
+            <input type="radio" id="calificacion-2" name="calificacion" value="2">
+            <label for="calificacion-2"><span class="visualmente-oculto">2 estrellas</span></label>
+            <input type="radio" id="calificacion-3" name="calificacion" value="3">
+            <label for="calificacion-3"><span class="visualmente-oculto">3 estrellas</span></label>
+            <input type="radio" id="calificacion-4" name="calificacion" value="4">
+            <label for="calificacion-4"><span class="visualmente-oculto">4 estrellas</span></label>
+            <input type="radio" id="calificacion-5" name="calificacion" value="5">
+            <label for="calificacion-5"><span class="visualmente-oculto">5 estrellas</span></label>
+            <p id="error-calificacion" class="mensaje-error" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="campo">
+            <label for="fecha">Fecha de la visita</label>
+            <input type="date" id="fecha" name="fecha" aria-describedby="error-fecha">
+            <p id="error-fecha" class="mensaje-error" aria-live="polite"></p>
+          </div>
+
+          <div class="campo">
+            <label for="compa">Compa de viaje</label>
+            <select id="compa" name="compa" aria-describedby="aviso-compas">
+              <option value="Fui solo">Fui solo</option>
+            </select>
+            <p id="aviso-compas" class="aviso" aria-live="polite"></p>
+          </div>
+
+          <div class="campo campo--casilla">
+            <input type="checkbox" id="volveria" name="volveria">
+            <label for="volveria">¿Volvería?</label>
+          </div>
+
+          <button type="submit" class="boton">Sellar en el pasaporte</button>
+        </form>
+      </section>
+
+      <section class="panel pasaporte" aria-labelledby="titulo-pasaporte">
+        <h2 id="titulo-pasaporte">El pasaporte</h2>
+
+        <div class="resumen" aria-live="polite">
+          <dl class="resumen__datos">
+            <div>
+              <dt>Sodas visitadas</dt>
+              <dd id="total-visitas">0</dd>
+            </div>
+            <div>
+              <dt>Calificación promedio</dt>
+              <dd id="promedio">—</dd>
+            </div>
+            <div>
+              <dt>Provincias selladas</dt>
+              <dd id="provincias-selladas">0 de 7</dd>
+            </div>
+          </dl>
+          <ul id="sellos" class="sellos" aria-label="Sellos por provincia"></ul>
+          <p id="pasaporte-completo" class="pasaporte-completo">¡Pasaporte completo! Trueno ya comió en las siete provincias. 🎉</p>
+        </div>
+
+        <div class="filtro">
+          <label for="filtro-provincia">Ver visitas de</label>
+          <select id="filtro-provincia" name="filtro-provincia">
+            <option value="Todas">Todas las provincias</option>
+            <option value="San José">San José</option>
+            <option value="Alajuela">Alajuela</option>
+            <option value="Cartago">Cartago</option>
+            <option value="Heredia">Heredia</option>
+            <option value="Guanacaste">Guanacaste</option>
+            <option value="Puntarenas">Puntarenas</option>
+            <option value="Limón">Limón</option>
+          </select>
+        </div>
+
+        <p id="lista-vacia" class="lista-vacia"></p>
+        <ul id="visitas" class="visitas"></ul>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>Práctica 12 · Diseño y Programación Web · Kenneth Andrey Cedeño Carrillo · Compas de viaje: <a href="https://jsonplaceholder.typicode.com/">JSONPlaceholder</a></p>
+    </footer>
+  </body>
+</html>
