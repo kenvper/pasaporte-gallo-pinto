@@ -186,8 +186,9 @@ input[type="checkbox"] {
   accent-color: var(--color-primario);
 }
 
-/* Errores: el JS agrega campo-invalido con classList y escribe el mensaje. */
-.campo-invalido {
+/* Errores: el JS agrega campo-invalido con classList y escribe el mensaje.
+   «.formulario .campo-invalido» le gana en especificidad a «input[type="text"]». */
+.formulario .campo-invalido {
   border-color: var(--color-error);
   background-color: var(--color-error-suave);
 }

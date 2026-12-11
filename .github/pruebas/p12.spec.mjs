@@ -148,6 +148,10 @@ test('validación con preventDefault: las 5 reglas, mensajes junto al campo que 
   await expect(page.locator('.mensaje-error:not(:empty)')).toHaveCount(5);
   await expect(page.getByLabel('Nombre de la soda')).toBeFocused();
   await expect(page.locator('#error-soda')).toContainText('Escriba el nombre de la soda');
+  // El campo inválido también cambia de aspecto (borde de --color-error), no solo muestra el texto.
+  for (const id of ['plato', 'fecha', 'provincia']) {
+    await expect(page.locator(`#${id}`)).toHaveCSS('border-top-color', 'rgb(179, 38, 30)');
+  }
   // Nombre: entre 3 y 40 sin contar espacios de los extremos.
   await page.getByLabel('Nombre de la soda').fill('   Ab   ');
   await expect(page.locator('#error-soda')).toContainText('entre 3 y 40');
