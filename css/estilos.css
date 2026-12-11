@@ -1,0 +1,464 @@
+/*
+  Breakpoints: base < 700px celular (una columna) · 700px tablet · 1000px laptop · 1200px escritorio
+
+  Pasaporte Gallo Pinto (Práctica 12). Kenneth Andrey Cedeño Carrillo.
+  La declaración de uso de IA está en el README.md.
+*/
+
+/* 1. Reset. */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. Paleta y medidas en :root: ningún color se escribe fuera de aquí. */
+:root {
+  --color-papel: #f7f0e1;
+  --color-superficie: #fffdf8;
+  --color-tinta: #2b2118;
+  --color-primario: #8c2f1b;
+  --color-primario-oscuro: #5e1f12;
+  --color-sello: #2e5e8c;
+  --color-sello-suave: #dde8f3;
+  --color-estrella: #e0a100;
+  --color-favorita: #fff1c2;
+  --color-error: #b3261e;
+  --color-error-suave: #fbe3e0;
+  --color-borde: #dccdb0;
+  --color-apagado: #8a7f6c;
+  --espacio: 16px;
+  --radio: 12px;
+}
+
+/* 3. Base: celular (todo en una columna). */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--color-tinta);
+  background-color: var(--color-papel);
+}
+
+a {
+  color: var(--color-sello);
+  font-weight: bold;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--color-primario);
+}
+
+.encabezado {
+  padding: var(--espacio);
+  color: var(--color-superficie);
+  background-color: var(--color-primario);
+  border-bottom: 6px double var(--color-estrella);
+}
+
+.encabezado h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  letter-spacing: 0.02em;
+}
+
+.contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio);
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--espacio);
+}
+
+.panel {
+  min-width: 0;
+  padding: var(--espacio);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.panel h2 {
+  margin-bottom: 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  color: var(--color-primario-oscuro);
+}
+
+/* Formulario. */
+.campo {
+  margin-bottom: 14px;
+}
+
+label,
+legend {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="date"],
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--color-tinta);
+  background-color: var(--color-superficie);
+  border: 2px solid var(--color-borde);
+  border-radius: 8px;
+}
+
+input:hover,
+select:hover {
+  border-color: var(--color-apagado);
+}
+
+input:focus-visible,
+select:focus-visible {
+  border-color: var(--color-sello);
+  outline: 3px solid var(--color-sello-suave);
+  outline-offset: 1px;
+}
+
+select:disabled {
+  cursor: progress;
+  color: var(--color-apagado);
+}
+
+fieldset {
+  border: 0;
+}
+
+/* Estrellas: los radios quedan accesibles pero invisibles; la estrella se dibuja en su label. */
+.estrellas input {
+  position: absolute;
+  opacity: 0;
+}
+
+.estrellas label {
+  display: inline-block;
+  margin: 0 2px 0 0;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--color-borde);
+  cursor: pointer;
+}
+
+.estrellas label::before {
+  content: "★";
+}
+
+/* Se pintan la estrella marcada y todas las anteriores (las que están antes en el HTML). */
+.estrellas label:has(~ input:checked),
+.estrellas input:checked + label {
+  color: var(--color-estrella);
+}
+
+.estrellas label:hover,
+.estrellas input:focus-visible + label {
+  color: var(--color-primario);
+  outline: 2px solid var(--color-sello);
+  outline-offset: 2px;
+}
+
+.campo--casilla {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.campo--casilla label {
+  margin: 0;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primario);
+}
+
+/* Errores: el JS agrega campo-invalido con classList y escribe el mensaje. */
+.campo-invalido {
+  border-color: var(--color-error);
+  background-color: var(--color-error-suave);
+}
+
+.mensaje-error {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--color-error);
+}
+
+.mensaje-error:empty,
+.aviso:empty {
+  display: none;
+}
+
+.aviso {
+  margin-top: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  background-color: var(--color-error-suave);
+  border-left: 4px solid var(--color-error);
+  border-radius: 4px;
+}
+
+.boton {
+  padding: 10px var(--espacio);
+  font: inherit;
+  font-weight: bold;
+  color: var(--color-superficie);
+  background-color: var(--color-primario);
+  border: 2px solid var(--color-primario);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  background-color: var(--color-primario-oscuro);
+  outline: 3px solid var(--color-estrella);
+  outline-offset: 2px;
+}
+
+.formulario > .boton {
+  width: 100%;
+  padding: 14px;
+}
+
+.boton--claro {
+  color: var(--color-primario);
+  background-color: var(--color-superficie);
+}
+
+.boton--claro:hover,
+.boton--claro:focus-visible {
+  color: var(--color-superficie);
+}
+
+/* Resumen del pasaporte con sus sellos. */
+.resumen {
+  margin-bottom: var(--espacio);
+  padding: var(--espacio);
+  background-color: var(--color-papel);
+  border: 2px dashed var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.resumen__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.resumen__datos div {
+  flex: 1 1 140px;
+}
+
+.resumen__datos dt {
+  font-size: 14px;
+}
+
+.resumen__datos dd {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--color-primario-oscuro);
+}
+
+.sellos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.sello {
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--color-apagado);
+  border: 2px dashed var(--color-borde);
+  border-radius: 20px;
+}
+
+.sello--sellado {
+  color: var(--color-sello);
+  background-color: var(--color-sello-suave);
+  border: 2px solid var(--color-sello);
+  transform: rotate(-3deg);
+}
+
+.pasaporte-completo {
+  display: none;
+  margin-top: 12px;
+  padding: 10px;
+  font-weight: bold;
+  text-align: center;
+  color: var(--color-superficie);
+  background-color: var(--color-sello);
+  border-radius: 8px;
+}
+
+.pasaporte-completo--visible {
+  display: block;
+}
+
+.filtro {
+  margin-bottom: var(--espacio);
+}
+
+.lista-vacia {
+  padding: var(--espacio);
+  text-align: center;
+  border: 2px dashed var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.lista-vacia:empty {
+  display: none;
+}
+
+/* Tarjetas de visita. */
+.visitas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio);
+  list-style: none;
+}
+
+.visita {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--espacio);
+  background-color: var(--color-superficie);
+  border: 2px solid var(--color-borde);
+  border-left: 8px solid var(--color-sello);
+  border-radius: var(--radio);
+}
+
+.visita--favorita {
+  background-color: var(--color-favorita);
+  border-color: var(--color-estrella);
+}
+
+.visita__provincia {
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-sello);
+}
+
+.visita__soda {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  color: var(--color-primario-oscuro);
+}
+
+.visita__estrellas {
+  font-size: 20px;
+  color: var(--color-estrella);
+}
+
+.visita__datos div {
+  display: flex;
+  gap: 6px;
+}
+
+.visita__datos dt {
+  font-weight: bold;
+}
+
+.visita__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.visita__acciones .boton {
+  flex: 1 1 auto;
+}
+
+.visita__confirmacion {
+  flex-basis: 100%;
+  font-weight: bold;
+  color: var(--color-error);
+}
+
+.boton--peligro {
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.pie {
+  margin-top: auto;
+  padding: var(--espacio);
+  font-size: 14px;
+  text-align: center;
+  background-color: var(--color-borde);
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 4. Tablet (700px o más): las tarjetas en dos columnas. */
+@media (min-width: 700px) {
+  .visitas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .encabezado h1 {
+    font-size: 34px;
+  }
+}
+
+/* 5. Laptop (1000px o más): formulario y pasaporte lado a lado. */
+@media (min-width: 1000px) {
+  .contenido {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: calc(var(--espacio) * 2);
+  }
+
+  .registro {
+    position: sticky;
+    top: var(--espacio);
+    flex: 0 0 360px;
+  }
+
+  .pasaporte {
+    flex: 1 1 0;
+  }
+}
+
+/* 6. Escritorio (1200px o más): tres columnas de tarjetas y un formulario más ancho. */
+@media (min-width: 1200px) {
+  .registro {
+    flex-basis: 400px;
+  }
+
+  .visitas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
